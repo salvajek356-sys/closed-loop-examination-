@@ -1,0 +1,1003 @@
+strix@strix-AXB35-02:~/thompson-kit$ cd ~/thompson-kit
+python3 --version
+python3 install.py --quick --dest ~/thompson-tools --skills ~/thompson-
+skills
+Python 3.14.4
+What the tools need:
+  ok   Python 3.14  (3.10 or newer is needed)
+  ok   PyYAML
+  ok   PyTorch (the GNN link proposer)
+  --   scikit-learn not found  (survivor_rank.py is skipped; pip instal
+l scikit-learn to use it)
+  --   .NET SDK not found  (C# models and the example cannot run; Pytho
+n models still can)
+Installed: the skill at /home/strix/thompson-skills/closed-loop, the to
+ols at /home/strix/thompson-tools
+The proof, the front door only:
+prove: 4 items, 8 at once, below-normal priority, quick
+  PASS         0.1 s  selftest:usecase_model.py
+  PASS         0.2 s  door:example_grow
+  PASS         0.4 s  selftest:grow.py
+^[[B^[[B^[OB^[[B^[[B^[OB^[[A^[[A^[OA^[[A^[[A^[OA^[[A^[[A^[OA  PASS
+    3.8 s  selftest:ask.py
+
+Proof of the tools in thompson-tools
+
+4 items: 4 passed, 0 failed, 0 unknown, 0 not run. 8 at once: 4 s for 4
+ s of work, 1.2 times faster than one after another, tier quick.
+PROVED: 4 passed, none failed, none unknown; 0 not run (each named belo
+w).
+
+PASSES (4)
+  door:example_grow     0.2 s  the front door on example_grow: an epic
+in, the first question out  [passed]
+  selftest:ask.py     3.8 s  the selftest of ask.py  [passed 61 checks]
+  selftest:grow.py     0.4 s  the selftest of grow.py  [passed 40 check
+s]
+  selftest:usecase_model.py     0.1 s  the selftest of usecase_model.py
+  [passed 27 checks]
+
+FAILS (0)
+  none
+
+UNKNOWN (it gave no answer, or may have checked nothing) (0)
+  none
+
+NOT RUN, and why (0)
+  none
+
+
+INSTALLED, FRONT DOOR ONLY: grow and ask are proved here. The other sel
+ftests and both examples were not run; run `python install.py` when you
+ want the whole loop proved.
+strix@strix-AXB35-02:~/thompson-kit$ cd thompson-kitcp -r ~/thompson-ki
+t ~/thompson-work
+cd ~/thompson-tools
+python3 -X utf8 usecase_model.py ~/thompson-work/example_py/model
+echo "baseline exit: $?"
+sed -i 's/The store is stocked", reqs: \[W-3\]/The store is stocked", r
+eqs: [W-99]/' ~/thompson-work/example_py/model/usecases.yaml
+grep -n "W-99" ~/thompson-work/example_py/model/usecases.yaml
+python3 -X utf8 usecase_model.py ~/thompson-work/example_py/model
+echo "corrupted exit: $?"
+-bash: cd: too many arguments
+usecase_model: cannot read the model: no .yaml files under /home/strix/
+thompson-work/example_py/model
+baseline exit: 2
+sed: can't read /home/strix/thompson-work/example_py/model/usecases.yam
+l: No such file or directory
+grep: /home/strix/thompson-work/example_py/model/usecases.yaml: No such
+ file or directory
+usecase_model: cannot read the model: no .yaml files under /home/strix/
+thompson-work/example_py/model
+corrupted exit: 2
+strix@strix-AXB35-02:~/thompson-tools$ cd ~
+cp -r ~/thompson-kit ~/thompson-work
+ls ~/thompson-work/example_py/model/
+cd ~/thompson-tools
+python3 -X utf8 usecase_model.py ~/thompson-work/example_py/model
+echo "baseline exit: $?"
+claims.lock  meta.yaml	  requirements.yaml  usecases.yaml
+loop.lock    people.yaml  spaces.yaml
+USE CASE MODEL  /home/strix/thompson-work/example_py/model
+  use cases  kite 1, sea 2, fish 0   steps 10   pathways 6 (main 3 + al
+ternate 3)
+  requirements  authored 3, derived 0, inferred 1   questions 1   actor
+s 3
+  space S1      3 cells:    3 mapped,   0 excluded with a reason
+  QUESTIONS FOR THE OWNER (inferred requirements): 1
+    W-4      A purchase refused for money changes neither the wallet no
+r the stock.
+
+  PASS - every use case, pathway, requirement, cell and question accoun
+ted for, by the 19 rules
+baseline exit: 0
+strix@strix-AXB35-02:~/thompson-tools$ sed -i 's/The store is stocked",
+ reqs: \[W-3\]/The store is stocked", reqs: [W-99]/' ~/thompson-work/ex
+ample_py/model/usecases.yaml
+grep -n "W-99" ~/thompson-work/example_py/model/usecases.yaml
+python3 -X utf8 usecase_model.py ~/thompson-work/example_py/model
+echo "corrupted exit: $?"
+16:      - {do: "The store is stocked", reqs: [W-99], includes: [UC-2]}
+USE CASE MODEL  /home/strix/thompson-work/example_py/model
+  use cases  kite 1, sea 2, fish 0   steps 10   pathways 6 (main 3 + al
+ternate 3)
+  requirements  authored 3, derived 0, inferred 1   questions 1   actor
+s 3
+  space S1      3 cells:    3 mapped,   0 excluded with a reason
+  QUESTIONS FOR THE OWNER (inferred requirements): 1
+    W-4      A purchase refused for money changes neither the wallet no
+r the stock.
+
+  1 HOLE(S)
+  U8 REF: 1
+      EPIC-1: step 1 carries 'W-99', which is not a requirement
+corrupted exit: 1
+strix@strix-AXB35-02:~/thompson-tools$ mkdir -p ~/t3/model
+cp ~/thompson-kit/example_grow/wallet_epic.md ~/t3/epic.md
+cp ~/thompson-kit/example_grow/wallet_draft.yml ~/t3/model/draft.yml
+cd ~/thompson-tools
+python3 -X utf8 closed_loop.py grow ~/t3/epic.md --out ~/t3/model
+echo "exit: $?"
+GROW  epic.md  (document, 1 sentence (1 carry a rule word))
+  wrote the model to /home/strix/t3/model/ (people, requirements, useca
+ses, spaces, answers; the text in source/)
+  draft       6 requirement(s): 4 cite a sentence, 2 are inferred; 3 go
+al(s), 13 step(s), 3 alternate path(s)
+  sentences   1: 1 cited, 0 set aside with a reason, 0 with neither
+  second reader (source_rules, by line): 1 rule sentence(s) read, 0 tha
+t no requirement's line covers
+  the 19 rules: 29 open hole(s) (U1 x20, U13 x8, U17 x1), none an error
+ of the draft; they come to 11 question(s) for the producer
+
+THE FIRST QUESTION  (11 open)
+
+  When the wallet holds less than the price, we need to know what happe
+ns to the stock when a purchase is refused, and nothing you wrote says
+where that comes from. We read it as: "A purchase refused for lack of m
+oney changes neither the wallet nor the stock." Is that right, or what
+should happen?
+
+  --- for the agent: ask the producer the sentence above, in those word
+s. need: R5 is INFERRED (step 3 of 'Buy one item' follows a refused pay
+ment, and no sentence says what happens to the stock when the wallet ca
+nnot pay)
+      closed_loop.py ask /home/strix/t3/model --confirm
+                   (they agree with the requirement as written)
+      closed_loop.py ask /home/strix/t3/model --answer "<their words>"
+[--check "<how it would be seen to hold>"]   (they say it differently)
+      closed_loop.py ask /home/strix/t3/model --absent "<why it does no
+t apply>"          (the plan does not need it)
+      closed_loop.py ask /home/strix/t3/model --later "<why not now>"
+  Then ask again; or `closed_loop.py ask /home/strix/t3/model --status`
+ says where this stands, `--list` shows every open question.
+exit: 0
+strix@strix-AXB35-02:~/thompson-tools$ mkdir -p ~/t3a/model
+cp ~/t3/epic.md ~/t3a/epic.md
+cp ~/thompson-kit/example_grow/wallet_draft.yml ~/t3a/model/draft.yml
+sed -i '0,/cite: \["1.1"\]/s//cite: ["9.9"]/' ~/t3a/model/draft.yml
+grep -n "9.9" ~/t3a/model/draft.yml
+cd ~/thompson-tools
+python3 -X utf8 closed_loop.py grow ~/t3a/epic.md --out ~/t3a/model
+echo "exit: $?"
+ls ~/t3a/model
+7:  cite: ["9.9"]
+24:  says: The wallet shows at most eight digits, so it never holds mor
+e than 99999999.
+25:  check: add money past 99999999; it is refused
+GROW  epic.md  (document, 1 sentence (1 carry a rule word))
+  REFUSED: 1 defect(s) in /home/strix/t3a/model/draft.yml; nothing was
+written to the model.
+    [D2 BAD_CITE] requirement R1: cites 9.9, which is not a sentence of
+ the text (the sentences are 1.1 to 1.1)
+exit: 1
+BRIEF.md  draft.yml  source
+strix@strix-AXB35-02:~/thompson-tools$ mkdir -p ~/t3b/model
+cp ~/t3/epic.md ~/t3b/epic.md
+cp ~/thompson-kit/example_grow/wallet_draft.yml ~/t3b/model/draft.yml
+sed -i -E '0,/quote: "[^"]*"/s//quote: "pays in gold coins"/' ~/t3b/mod
+el/draft.yml
+grep -n "gold" ~/t3b/model/draft.yml
+cd ~/thompson-tools
+python3 -X utf8 closed_loop.py grow ~/t3b/epic.md --out ~/t3b/model
+echo "exit: $?"
+ls ~/t3b/model
+8:  quote: "pays in gold coins"
+GROW  epic.md  (document, 1 sentence (1 carry a rule word))
+  REFUSED: 1 defect(s) in /home/strix/t3b/model/draft.yml; nothing was
+written to the model.
+    [D4 QUOTE_ABSENT] requirement R1: the quote 'pays in gold coins' is
+ not in 1.1
+exit: 1
+BRIEF.md  draft.yml  source
+strix@strix-AXB35-02:~/thompson-tools$ mkdir -p ~/t3c/model
+cp ~/t3/epic.md ~/t3c/epic.md
+cp ~/thompson-kit/example_grow/wallet_draft.yml ~/t3c/model/draft.yml
+sed -i -E '0,/inferred: .*/s//inferred:/' ~/t3c/model/draft.yml
+grep -n "inferred" ~/t3c/model/draft.yml
+cd ~/thompson-tools
+python3 -X utf8 closed_loop.py grow ~/t3c/epic.md --out ~/t3c/model
+echo "exit: $?"
+ls ~/t3c/model
+27:  inferred:
+32:  inferred: step 1 of 'Stock the store' sets a quantity for each lin
+e, and no sentence says how an unlimited line is told apart from a limi
+ted one
+GROW  epic.md  (document, 1 sentence (1 carry a rule word))
+  REFUSED: 1 defect(s) in /home/strix/t3c/model/draft.yml; nothing was
+written to the model.
+    [D1 NO_GROUND] requirement R5: cites no sentence and gives no reaso
+n it is inferred: where does it come from?
+exit: 1
+BRIEF.md  draft.yml  source
+strix@strix-AXB35-02:~/thompson-tools$ mkdir -p ~/t4/model
+printf '%s\n%s\n' "The wallet pays only what it holds; a limited line s
+ells out and an unlimited one never does; the display holds eight digit
+s." "The display holds twelve digits." > ~/t4/epic.md
+cat ~/t4/epic.md
+cd ~/thompson-tools
+python3 -X utf8 closed_loop.py grow ~/t4/epic.md --out ~/t4/model
+echo "exit: $?"
+cat ~/t4/model/BRIEF.md
+The wallet pays only what it holds; a limited line sells out and an unl
+imited one never does; the display holds eight digits.
+The display holds twelve digits.
+GROW  epic.md  (document, 2 sentences (1 carry a rule word))
+  wrote /home/strix/t4/model/source/epic.txt, /home/strix/t4/model/draf
+t.yml (a skeleton), /home/strix/t4/model/BRIEF.md
+
+# Brief for the drafting agent: epic.md
+
+The producer wrote the text below. Your job is to draft a requirements
+model from it WITHOUT inventing. The tool numbers the sentences, checks
+ what you write, and refuses what it cannot ground. No model is called;
+ you are the reader.
+
+## What to do
+
+1. Read the numbered sentences below (document, 2 sentences (1 carry a
+rule word)).
+2. Edit `draft.yml` in this folder (a skeleton is there, one stub per s
+entence that carries a rule word).
+3. Run `closed_loop.py grow /home/strix/t4/epic.md --out /home/strix/t4
+/model` again. Fix every refusal it prints. Repeat until it writes the
+model.
+
+## What the tool refuses (you cannot talk it round)
+
+- A requirement that cites no sentence and gives no inferred reason (D1
+). A key that is not a sentence below (D2).
+- A cite with no quote, a quote under two words, or words the cited sen
+tence does not contain (D3, D4).
+- An inferred requirement whose reason is not a real sentence: say whic
+h step needs what, and why no sentence gives it (D6).
+- An exclusion with no reason, an actor nobody named, an internal id (R
+3, UC-2) in words a person will read (D9, D10, D12).
+
+## How to draft
+
+- One requirement per rule the text states. `says` is a statement a tes
+t could hold the finished work to. `check` is how anyone would see it h
+old or fail. Cite any sentence a requirement stands on, not only the on
+es marked [R].
+- **Then walk the chain and write what it needs.** For every step of ev
+ery goal ask: does it use a number, a limit, a choice, an order, a cond
+ition or a word the text never defines ('a short way', 'small', 'slows'
+)? Who decides? What if there is none, it is empty, it is blocked, it i
+s already taken? What ends it? Each thing a step needs that NO sentence
+ gives is an INFERRED requirement: `inferred` (the step and why no sent
+ence gives it) and `needs` (the missing thing, in the producer's words)
+. These are the questions the producer is asked first, so a draft with
+none has not been walked. Write the requirement as your best reading; t
+he producer confirms or corrects it.
+- A vague word inside a sentence you cite ('small', 'several', 'quickly
+', 'as needed') is asked about by the tool on its own; you do not need
+to infer it.
+- The whole text needs 3 to 11 goals; a goal is something a person does
+ from start to finish, with 3 to 11 steps. Each step carries the requir
+ement ids it realises (`reqs`). Split or merge goals to fit, never pad
+a goal with a step the text does not support.
+- Give a goal an alternate path (`ext`: what happens when a step cannot
+ complete, and where it ends) wherever the text or the chain shows one.
+ A goal with none becomes a question for the producer; do not invent on
+e to be rid of it.
+- A goal may also carry `trigger`, `pre` (what is true first), `minimal
+` (what holds if it fails), `success` and `why`. Fill one only from wor
+ds in the text. If the text does not say, leave the field out: it becom
+es a question.
+- `subject` is a short name for the whole text; the producer will see i
+t in questions about the whole.
+- Sentences that state no requirement go in `exclude` with a reason. A
+sentence with a rule word that you set aside is put to the producer, so
+ do not set one aside because it is inconvenient.
+
+## The sentences (key, where it stands, [R] = carries a rule word)
+
+1.1     [R] The wallet pays only what it holds; a limited line sells ou
+t and an unlimited one never does; the display holds eight digits.   (l
+ine 1)
+2.1         The display holds twelve digits.   (line 2)
+
+  Fill /home/strix/t4/model/draft.yml from the sentences, then run the
+same command again:
+      closed_loop.py grow /home/strix/t4/epic.md --out /home/strix/t4/m
+odel
+exit: 3
+# Brief for the drafting agent: epic.md
+
+The producer wrote the text below. Your job is to draft a requirements
+model from it WITHOUT inventing. The tool numbers the sentences, checks
+ what you write, and refuses what it cannot ground. No model is called;
+ you are the reader.
+
+## What to do
+
+1. Read the numbered sentences below (document, 2 sentences (1 carry a
+rule word)).
+2. Edit `draft.yml` in this folder (a skeleton is there, one stub per s
+entence that carries a rule word).
+3. Run `closed_loop.py grow /home/strix/t4/epic.md --out /home/strix/t4
+/model` again. Fix every refusal it prints. Repeat until it writes the
+model.
+
+## What the tool refuses (you cannot talk it round)
+
+- A requirement that cites no sentence and gives no inferred reason (D1
+). A key that is not a sentence below (D2).
+- A cite with no quote, a quote under two words, or words the cited sen
+tence does not contain (D3, D4).
+- An inferred requirement whose reason is not a real sentence: say whic
+h step needs what, and why no sentence gives it (D6).
+- An exclusion with no reason, an actor nobody named, an internal id (R
+3, UC-2) in words a person will read (D9, D10, D12).
+
+## How to draft
+
+- One requirement per rule the text states. `says` is a statement a tes
+t could hold the finished work to. `check` is how anyone would see it h
+old or fail. Cite any sentence a requirement stands on, not only the on
+es marked [R].
+- **Then walk the chain and write what it needs.** For every step of ev
+ery goal ask: does it use a number, a limit, a choice, an order, a cond
+ition or a word the text never defines ('a short way', 'small', 'slows'
+)? Who decides? What if there is none, it is empty, it is blocked, it i
+s already taken? What ends it? Each thing a step needs that NO sentence
+ gives is an INFERRED requirement: `inferred` (the step and why no sent
+ence gives it) and `needs` (the missing thing, in the producer's words)
+. These are the questions the producer is asked first, so a draft with
+none has not been walked. Write the requirement as your best reading; t
+he producer confirms or corrects it.
+- A vague word inside a sentence you cite ('small', 'several', 'quickly
+', 'as needed') is asked about by the tool on its own; you do not need
+to infer it.
+- The whole text needs 3 to 11 goals; a goal is something a person does
+ from start to finish, with 3 to 11 steps. Each step carries the requir
+ement ids it realises (`reqs`). Split or merge goals to fit, never pad
+a goal with a step the text does not support.
+- Give a goal an alternate path (`ext`: what happens when a step cannot
+ complete, and where it ends) wherever the text or the chain shows one.
+ A goal with none becomes a question for the producer; do not invent on
+e to be rid of it.
+- A goal may also carry `trigger`, `pre` (what is true first), `minimal
+` (what holds if it fails), `success` and `why`. Fill one only from wor
+ds in the text. If the text does not say, leave the field out: it becom
+es a question.
+- `subject` is a short name for the whole text; the producer will see i
+t in questions about the whole.
+- Sentences that state no requirement go in `exclude` with a reason. A
+sentence with a rule word that you set aside is put to the producer, so
+ do not set one aside because it is inconvenient.
+
+## The sentences (key, where it stands, [R] = carries a rule word)
+
+1.1     [R] The wallet pays only what it holds; a limited line sells ou
+t and an unlimited one never does; the display holds eight digits.   (l
+ine 1)
+2.1         The display holds twelve digits.   (line 2)
+strix@strix-AXB35-02:~/thompson-tools$ cp ~/thompson-kit/example_grow/w
+allet_draft.yml ~/t4/model/draft.yml
+nano ~/t4/model/draft.yml
+strix@strix-AXB35-02:~/thompson-tools$ grep -n "id: R" ~/t4/model/draft
+.yml
+6:- id: R1
+11:- id: R2
+16:- id: R3
+21:- id: R4
+26:- id: R5
+31:- id: R6
+strix@strix-AXB35-02:~/thompson-tools$ sed -i '25a - id: R7\n  cite: ["
+2.1"]\n  quote: "the display holds twelve digits"\n  says: The wallet s
+hows at most twelve digits, so it never holds more than 999999999999.\n
+  check: add money past 999999999999; it is refused' ~/t4/model/draft.y
+ml
+sed -i '/ninth/s/reqs: \[R4\]/reqs: [R4, R7]/' ~/t4/model/draft.yml
+grep -n "R7" ~/t4/model/draft.yml
+cd ~/thompson-tools
+python3 -X utf8 closed_loop.py grow ~/t4/epic.md --out ~/t4/model
+echo "grow exit: $?"
+python3 -X utf8 closed_loop.py ask ~/t4/model --list
+26:- id: R7
+64:  - {do: The display never needs a ninth digit, reqs: [R4, R7]}
+GROW  epic.md  (document, 2 sentences (1 carry a rule word))
+  wrote the model to /home/strix/t4/model/ (people, requirements, useca
+ses, spaces, answers; the text in source/)
+  draft       7 requirement(s): 5 cite a sentence, 2 are inferred; 3 go
+al(s), 13 step(s), 3 alternate path(s)
+  sentences   2: 2 cited, 0 set aside with a reason, 0 with neither
+  second reader (source_rules, by line): 1 rule sentence(s) read, 0 tha
+t no requirement's line covers
+  the 19 rules: 29 open hole(s) (U1 x20, U13 x8, U17 x1), none an error
+ of the draft; they come to 12 question(s) for the producer
+
+THE FIRST QUESTION  (12 open)
+
+  These two statements cannot both hold: "The wallet shows at most eigh
+t digits, so it never holds more than 99999999." (your text, line 1) an
+d "The wallet shows at most twelve digits, so it never holds more than
+999999999999." (your text, line 2). Which is right, or what is the rule
+?
+
+  --- for the agent: ask the producer the sentence above, in those word
+s. disagree: R4 and R7 (number)
+      closed_loop.py ask /home/strix/t4/model --answer "<the right stat
+ement>" --check "<how it would be seen to hold>"   (replaces both)
+      closed_loop.py ask /home/strix/t4/model --absent "<why they do no
+t conflict>"
+      closed_loop.py ask /home/strix/t4/model --later "<why not now>"
+  Then ask again; or `closed_loop.py ask /home/strix/t4/model --status`
+ says where this stands, `--list` shows every open question.
+grow exit: 0
+12 open question(s): 1 statement that disagrees with another, 2 needs n
+obody authored, 1 goal with no alternate path, 8 fields of goals
+0 answered so far (0 authored, 0 absent with a reason, 0 confirmed)
+  1. [statement that disagrees with another] These two statements canno
+t both hold: "The wallet shows at most eight digits, so it never holds
+more than 99999999." (your text, line 1) and "The wallet shows at most
+twelve digits, so it never holds more than 999999999999." (your text, l
+ine 2). Which is right, or what is the rule?
+  2. [need nobody authored] When the wallet holds less than the price,
+we need to know what happens to the stock when a purchase is refused, a
+nd nothing you wrote says where that comes from. We read it as: "A purc
+hase refused for lack of money changes neither the wallet nor the stock
+." Is that right, or what should happen?
+  3. [need nobody authored] When "A line is stocked with its price", we
+ need to know how an unlimited line is stocked, and nothing you wrote s
+ays where that comes from. We read it as: "A line is stocked with its p
+rice and either a quantity or the mark for unlimited." Is that right, o
+r what should happen?
+  4. [goal with no alternate path] While the whole of "A store's wallet
+" is going on, what can go wrong or stop it partway, and what should ha
+ppen then?
+  5. [field of a goal] About the whole of "A store's wallet", tell us w
+hichever of these you can, and leave the rest: what starts it; what has
+ to be true before it can start; what must still be true afterwards if
+it fails partway; how you will know it worked; why Shopper does it.
+  6. [field of a goal] About the whole of "A store's wallet", tell us w
+hichever of these you can, and leave the rest: how Shopper carries it o
+ut (what they press, say or choose); how Shopper sees that it worked.
+  7. [field of a goal] About "Buy one item", tell us whichever of these
+ you can, and leave the rest: what starts it; what has to be true befor
+e it can start; what must still be true afterwards if it fails partway;
+ how you will know it worked; why Shopper does it.
+  8. [field of a goal] About "Buy one item", tell us whichever of these
+ you can, and leave the rest: how Shopper carries it out (what they pre
+ss, say or choose); how Shopper sees that it worked.
+  9. [field of a goal] About "Stock the store", tell us whichever of th
+ese you can, and leave the rest: what starts it; what has to be true be
+fore it can start; what must still be true afterwards if it fails partw
+ay; how you will know it worked; why Shopper does it.
+ 10. [field of a goal] About "Stock the store", tell us whichever of th
+ese you can, and leave the rest: how Shopper carries it out (what they
+press, say or choose); how Shopper sees that it worked.
+ 11. [field of a goal] About "Read the wallet", tell us whichever of th
+ese you can, and leave the rest: what starts it; what has to be true be
+fore it can start; what must still be true afterwards if it fails partw
+ay; how you will know it worked; why Shopper does it.
+ 12. [field of a goal] About "Read the wallet", tell us whichever of th
+ese you can, and leave the rest: how Shopper carries it out (what they
+press, say or choose); how Shopper sees that it worked.
+strix@strix-AXB35-02:~/thompson-tools$ cp -r ~/thompson-kit ~/t2-kit
+cd ~/thompson-tools
+CLOSED_LOOP_ROOT=~/t2-kit python3 -X utf8 closed_loop.py run ~/t2-kit/e
+xample_py/model --out ~/t2-kit/example_py/CLOSED_LOOP.md
+echo "exit: $?"
+tail -30 ~/t2-kit/example_py/CLOSED_LOOP.md
+py_effect_check: 72 break(s) of 6 effect(s) and 21 statement(s) in 1 co
+vered file(s)
+# Closed loop: a store's wallet in Python - the example every install r
+uns the whole loop on when there is no .NET SDK
+
+## 1. The model (usecase_model.py, 19 rules, with the generated branch
+space): PASS
+
+```
+  space S-BRANCH   21 cells:   21 mapped,   0 excluded with a reason
+  space S1      3 cells:    3 mapped,   0 excluded with a reason
+  QUESTIONS FOR THE OWNER (inferred requirements): 1
+    W-4      A purchase refused for money changes neither the wallet no
+r the stock.
+
+  PASS - every use case, pathway, requirement, cell and question accoun
+ted for, by the 19 rules
+```
+
+## 2. The code (cs_effect_check.py): 6 effects, 6 hold; behaviour: 6 ki
+lled outright, 0 with a survivor, 0 not killable
+
+Every mutant of every effect's statement and of every covered branch: 7
+2 made, 69 killed, 3 SURVIVED, 0 no verdict (a file no test covers, or
+a copy that did not compile); 13 tests ran.
+
+## 3. Branches: 21 in the covered code, 21 claimed by a requirement, 0
+excluded with a reason, 0 claimed by NONE; 21 PINNED (every mutant kill
+ed), 0 with a survivor
+
+Tests: 12 name what they check beside themselves (/// CHECKS:), 1 name
+nothing - %s
+
+## 4. The closed loop (usecase_kg.py, 18 criteria), on the graph: 154 n
+odes (0 of them documents, stats and goals), 597 edges, 318 literals ->
+ example_py/kg/example_py.sqlite (1666 triples)
+
+```
+CLOSED LOOP  /home/strix/t2-kit/example_py/model
+       criterion     ours owner listed  the mistake it stops
+  L1   IDENTITY         0     0      0  a rebuild points an edge at ano
+ther node, and a verdict follows the wrong thing
+  L2   SOURCED          0     0      0  a requirement nothing outside t
+he model states, or a cell dropped with no reason
+  L3   CORROBORATED     0     0      0  a requirement only one family s
+tates inherits that family's mistakes (listed)
+  L4   CARRIED          0     0      0  a requirement no pathway an epi
+c reaches realises: nobody builds it
+  L5   ENDED            0     0      0  a pathway with no end or no act
+or, a step carrying nothing: behaviour nobody specified
+  L6   ANSWERED         0     1      0  a question nobody answered, set
+tled by a guess
+  L7   REALIZED         0     0      0  code linked to the right requir
+ement that does the wrong thing
+  L8   FALSIFIABLE      0     0      0  a check that passes whatever th
+e code does
+  L9   JUSTIFIED        0     0      0  code no requirement asked for:
+behaviour that slipped in
+  L10  DEFINED          0     0      4  a requirement naming what the c
+ode does not have, or a word read two ways
+  L11  CAUSAL           0     0      0  a step relying on a condition n
+othing makes true
+  L12  CONSISTENT       0     0      0  two requirements demanding oppo
+site effects: meeting one breaks the other
+  L13  CHANGE-SAFE      0     0      0  a requirement, or the code it r
+eads, changed after it was verified
+  L14  KILLED           0     0      0  code that can be broken with no
+ test noticing: the requirement is checked by nothing that runs
+  L15  PINNED           0     0      0  a branch whose behaviour no tes
+t holds: break it any way and everything passes
+  L16  OWN-CHECK        0     0      0  a requirement whose named check
+ is blind to its code breaking: another test noticed, or none
+  L19  EQUIVALENT       0     0      3  a survivor waved off as 'the sa
+me program' with no proof, or a proof a test refutes
+  L20  DOCUMENTED       0     0      1  a document that says what is no
+t so, and a change nobody knows which documents to update for
+  L6 ANSWERED, OWNER: 1
+      req:W-4: the owner's question: nothing says what a refused purcha
+se does to the stock
+  L10 DEFINED, listed: 4
+      req:W-1: names no code name and uses no term: which code does it
+mean?
+      req:W-2: names no code name and uses no term: which code does it
+mean?
+      req:W-3: names no code name and uses no term: which code does it
+mean?
+      req:W-4: names no code name and uses no term: which code does it
+mean?
+  L19 EQUIVALENT, listed: 3
+      mut:shop.Store.buy@8a4000: comparison Gt to GtE (1): declared equ
+ivalent: a line with none left returns 'sold out' two statements earlie
+r, so `> 0` and `>= 0` differ only where the code never reaches
+      mut:shop.Wallet.__init__@4b480a: an argument made None (1): decla
+red equivalent: the error's words are for a programmer; no requirement
+names them
+      mut:shop.Wallet.pay@cc4408: an argument made None (1): declared e
+quivalent: the error's words are for a programmer; no requirement names
+ them
+  L20 DOCUMENTED, listed: 1
+      the documents: not measured: this model declares no document set
+(meta.docs)
+  LOOP OPEN: every hole of ours is closed; 1 owner hole(s), from 1 ques
+tion(s) only the owner can answer, keep it open
+```
+
+Modal status: 3 MUST (authored or derived), 1 MAY (inferred: each an ow
+ner's question) -> NOT closed until the owner settles: W-4
+
+closed_loop: HOLDS (the owner's questions stay open)
+closed_loop: pass 1 recorded in example_py/stats.jsonl
+closed_loop: the stats pick speed (score 3): make a pass cheaper per br
+eak
+closed_loop: the stats pick questions (score 3): answer the who / what
+/ why ... fields the model leaves open (FacetGrid)
+closed_loop: documents to update: this model names no claim registry (m
+eta.docs.claims), so a moved number cannot be followed to its documents
+exit: 0
+  L8   FALSIFIABLE      0     0      0  a check that passes whatever th
+e code does
+  L9   JUSTIFIED        0     0      0  code no requirement asked for:
+behaviour that slipped in
+  L10  DEFINED          0     0      4  a requirement naming what the c
+ode does not have, or a word read two ways
+  L11  CAUSAL           0     0      0  a step relying on a condition n
+othing makes true
+  L12  CONSISTENT       0     0      0  two requirements demanding oppo
+site effects: meeting one breaks the other
+  L13  CHANGE-SAFE      0     0      0  a requirement, or the code it r
+eads, changed after it was verified
+  L14  KILLED           0     0      0  code that can be broken with no
+ test noticing: the requirement is checked by nothing that runs
+  L15  PINNED           0     0      0  a branch whose behaviour no tes
+t holds: break it any way and everything passes
+  L16  OWN-CHECK        0     0      0  a requirement whose named check
+ is blind to its code breaking: another test noticed, or none
+  L19  EQUIVALENT       0     0      3  a survivor waved off as 'the sa
+me program' with no proof, or a proof a test refutes
+  L20  DOCUMENTED       0     0      1  a document that says what is no
+t so, and a change nobody knows which documents to update for
+  L6 ANSWERED, OWNER: 1
+      req:W-4: the owner's question: nothing says what a refused purcha
+se does to the stock
+  L10 DEFINED, listed: 4
+      req:W-1: names no code name and uses no term: which code does it
+mean?
+      req:W-2: names no code name and uses no term: which code does it
+mean?
+      req:W-3: names no code name and uses no term: which code does it
+mean?
+      req:W-4: names no code name and uses no term: which code does it
+mean?
+  L19 EQUIVALENT, listed: 3
+      mut:shop.Store.buy@8a4000: comparison Gt to GtE (1): declared equ
+ivalent: a line with none left returns 'sold out' two statements earlie
+r, so `> 0` and `>= 0` differ only where the code never reaches
+      mut:shop.Wallet.__init__@4b480a: an argument made None (1): decla
+red equivalent: the error's words are for a programmer; no requirement
+names them
+      mut:shop.Wallet.pay@cc4408: an argument made None (1): declared e
+quivalent: the error's words are for a programmer; no requirement names
+ them
+  L20 DOCUMENTED, listed: 1
+      the documents: not measured: this model declares no document set
+(meta.docs)
+  LOOP OPEN: every hole of ours is closed; 1 owner hole(s), from 1 ques
+tion(s) only the owner can answer, keep it open
+```
+
+Modal status: 3 MUST (authored or derived), 1 MAY (inferred: each an ow
+ner's question) -> NOT closed until the owner settles: W-4
+
+closed_loop: HOLDS (the owner's questions stay open)
+strix@strix-AXB35-02:~/thompson-tools$ cp -r ~/thompson-kit ~/t2m1
+sed -i 's/if money < 0 or money > MOST:/if money < 0 or money >= MOST:/
+' ~/t2m1/example_py/shop.py
+CLOSED_LOOP_ROOT=~/t2m1 python3 -X utf8 closed_loop.py run ~/t2m1/examp
+le_py/model --out ~/t2m1/example_py/CLOSED_LOOP.md
+echo "M1 exit: $?"
+grep "closed_loop:" ~/t2m1/example_py/CLOSED_LOOP.md
+
+cp -r ~/thompson-kit ~/t2m2
+sed -i 's/return price >= 0 and self.money >= price/return price >= 0 a
+nd self.money > price/' ~/t2m2/example_py/shop.py
+CLOSED_LOOP_ROOT=~/t2m2 python3 -X utf8 closed_loop.py run ~/t2m2/examp
+le_py/model --out ~/t2m2/example_py/CLOSED_LOOP.md
+echo "M2 exit: $?"
+grep "closed_loop:" ~/t2m2/example_py/CLOSED_LOOP.md
+py_effect_check: 72 break(s) of 6 effect(s) and 21 statement(s) in 1 co
+vered file(s)
+Traceback (most recent call last):
+  File "/home/strix/thompson-tools/closed_loop.py", line 770, in <modul
+e>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/strix/thompson-tools/closed_loop.py", line 765, in main
+    return run(a.model, a.chain, not a.no_kill, a.out, reuse=not a.fres
+h, workers=a.workers, pin=a.pin_claims, gnn=a.gnn, note=a.note, self_im
+prove=not a.no_self_improve,
+               accept=a.accept, since=a.since)
+  File "/home/strix/thompson-tools/closed_loop.py", line 391, in run
+    verdicts = pe.PyEffectCheck(code, pe.PyRunner(tests) if tests else
+None, eq, max(workers, 3)).run(model_dir, vpath, kill=kill)
+  File "/home/strix/thompson-tools/py_effect_check.py", line 589, in ru
+n
+    self.behave({k: m for k, m in self.mutants.items() if not m.verdict
+})
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "/home/strix/thompson-tools/py_effect_check.py", line 479, in be
+have
+    raise RuntimeError("the tests do not pass on the code as it is (%s:
+ %s) - no break's verdict would mean anything" % (t["test"], said[:2]))
+RuntimeError: the tests do not pass on the code as it is (example_py/sh
+op_test.py: ['W-2 nothing and the most are allowed']) - no break's verd
+ict would mean anything
+M1 exit: 1
+grep: /home/strix/t2m1/example_py/CLOSED_LOOP.md: No such file or direc
+tory
+py_effect_check: 72 break(s) of 6 effect(s) and 21 statement(s) in 1 co
+vered file(s)
+Traceback (most recent call last):
+  File "/home/strix/thompson-tools/closed_loop.py", line 770, in <modul
+e>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/strix/thompson-tools/closed_loop.py", line 765, in main
+    return run(a.model, a.chain, not a.no_kill, a.out, reuse=not a.fres
+h, workers=a.workers, pin=a.pin_claims, gnn=a.gnn, note=a.note, self_im
+prove=not a.no_self_improve,
+               accept=a.accept, since=a.since)
+  File "/home/strix/thompson-tools/closed_loop.py", line 391, in run
+    verdicts = pe.PyEffectCheck(code, pe.PyRunner(tests) if tests else
+None, eq, max(workers, 3)).run(model_dir, vpath, kill=kill)
+  File "/home/strix/thompson-tools/py_effect_check.py", line 589, in ru
+n
+    self.behave({k: m for k, m in self.mutants.items() if not m.verdict
+})
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "/home/strix/thompson-tools/py_effect_check.py", line 479, in be
+have
+    raise RuntimeError("the tests do not pass on the code as it is (%s:
+ %s) - no break's verdict would mean anything" % (t["test"], said[:2]))
+RuntimeError: the tests do not pass on the code as it is (example_py/sh
+op_test.py: ['W-1 paying exactly what it holds empties it', 'W-1 can_pa
+y: yes to what it holds, no to one more, no to a negative']) - no break
+'s verdict would mean anything
+M2 exit: 1
+grep: /home/strix/t2m2/example_py/CLOSED_LOOP.md: No such file or direc
+tory
+strix@strix-AXB35-02:~/thompson-tools$ cp -r ~/thompson-kit ~/t2m3
+sed -i 's/self.money -= price/self.money += price/' ~/t2m3/example_py/s
+hop.py
+CLOSED_LOOP_ROOT=~/t2m3 python3 -X utf8 closed_loop.py run ~/t2m3/examp
+le_py/model --out ~/t2m3/example_py/CLOSED_LOOP.md
+echo "M3 exit: $?"
+
+cp -r ~/thompson-kit ~/t2m4
+sed -i 's/if n == 0:/if n < 0:/' ~/t2m4/example_py/shop.py
+CLOSED_LOOP_ROOT=~/t2m4 python3 -X utf8 closed_loop.py run ~/t2m4/examp
+le_py/model --out ~/t2m4/example_py/CLOSED_LOOP.md
+echo "M4 exit: $?"
+
+cp -r ~/thompson-kit ~/t2m5
+sed -i 's/self.stock_left\[item\] = n - 1/self.stock_left[item] = n/' ~
+/t2m5/example_py/shop.py
+CLOSED_LOOP_ROOT=~/t2m5 python3 -X utf8 closed_loop.py run ~/t2m5/examp
+le_py/model --out ~/t2m5/example_py/CLOSED_LOOP.md
+echo "M5 exit: $?"
+py_effect_check: 72 break(s) of 6 effect(s) and 21 statement(s) in 1 co
+vered file(s)
+Traceback (most recent call last):
+  File "/home/strix/thompson-tools/closed_loop.py", line 770, in <modul
+e>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/strix/thompson-tools/closed_loop.py", line 765, in main
+    return run(a.model, a.chain, not a.no_kill, a.out, reuse=not a.fres
+h, workers=a.workers, pin=a.pin_claims, gnn=a.gnn, note=a.note, self_im
+prove=not a.no_self_improve,
+               accept=a.accept, since=a.since)
+  File "/home/strix/thompson-tools/closed_loop.py", line 391, in run
+    verdicts = pe.PyEffectCheck(code, pe.PyRunner(tests) if tests else
+None, eq, max(workers, 3)).run(model_dir, vpath, kill=kill)
+  File "/home/strix/thompson-tools/py_effect_check.py", line 589, in ru
+n
+    self.behave({k: m for k, m in self.mutants.items() if not m.verdict
+})
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "/home/strix/thompson-tools/py_effect_check.py", line 479, in be
+have
+    raise RuntimeError("the tests do not pass on the code as it is (%s:
+ %s) - no break's verdict would mean anything" % (t["test"], said[:2]))
+RuntimeError: the tests do not pass on the code as it is (example_py/sh
+op_test.py: ['W-1 paying exactly what it holds empties it', 'W-1 paying
+ takes the price off']) - no break's verdict would mean anything
+M3 exit: 1
+py_effect_check: 72 break(s) of 6 effect(s) and 21 statement(s) in 1 co
+vered file(s)
+Traceback (most recent call last):
+  File "/home/strix/thompson-tools/closed_loop.py", line 770, in <modul
+e>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/strix/thompson-tools/closed_loop.py", line 765, in main
+    return run(a.model, a.chain, not a.no_kill, a.out, reuse=not a.fres
+h, workers=a.workers, pin=a.pin_claims, gnn=a.gnn, note=a.note, self_im
+prove=not a.no_self_improve,
+               accept=a.accept, since=a.since)
+  File "/home/strix/thompson-tools/closed_loop.py", line 391, in run
+    verdicts = pe.PyEffectCheck(code, pe.PyRunner(tests) if tests else
+None, eq, max(workers, 3)).run(model_dir, vpath, kill=kill)
+  File "/home/strix/thompson-tools/py_effect_check.py", line 589, in ru
+n
+    self.behave({k: m for k, m in self.mutants.items() if not m.verdict
+})
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "/home/strix/thompson-tools/py_effect_check.py", line 479, in be
+have
+    raise RuntimeError("the tests do not pass on the code as it is (%s:
+ %s) - no break's verdict would mean anything" % (t["test"], said[:2]))
+RuntimeError: the tests do not pass on the code as it is (example_py/sh
+op_test.py: ['W-3 the last one sells, then it is sold out', 'W-3 a line
+ never stocked has none left and is sold out']) - no break's verdict wo
+uld mean anything
+M4 exit: 1
+py_effect_check: 71 break(s) of 6 effect(s) and 21 statement(s) in 1 co
+vered file(s)
+Traceback (most recent call last):
+  File "/home/strix/thompson-tools/closed_loop.py", line 770, in <modul
+e>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/strix/thompson-tools/closed_loop.py", line 765, in main
+    return run(a.model, a.chain, not a.no_kill, a.out, reuse=not a.fres
+h, workers=a.workers, pin=a.pin_claims, gnn=a.gnn, note=a.note, self_im
+prove=not a.no_self_improve,
+               accept=a.accept, since=a.since)
+  File "/home/strix/thompson-tools/closed_loop.py", line 391, in run
+    verdicts = pe.PyEffectCheck(code, pe.PyRunner(tests) if tests else
+None, eq, max(workers, 3)).run(model_dir, vpath, kill=kill)
+  File "/home/strix/thompson-tools/py_effect_check.py", line 589, in ru
+n
+    self.behave({k: m for k, m in self.mutants.items() if not m.verdict
+})
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "/home/strix/thompson-tools/py_effect_check.py", line 479, in be
+have
+    raise RuntimeError("the tests do not pass on the code as it is (%s:
+ %s) - no break's verdict would mean anything" % (t["test"], said[:2]))
+RuntimeError: the tests do not pass on the code as it is (example_py/sh
+op_test.py: ['W-3 a limited line counts down', 'W-3 the last one sells,
+ then it is sold out']) - no break's verdict would mean anything
+M5 exit: 1
+strix@strix-AXB35-02:~/thompson-tools$ cp -r ~/thompson-kit ~/t2u
+sed -i 's/self.stock_left\[item\] = quantity/self.stock_left[item] = qu
+antity\n        self.last_stocked = item/' ~/t2u/example_py/shop.py
+grep -n "last_stocked" ~/t2u/example_py/shop.py
+CLOSED_LOOP_ROOT=~/t2u python3 -X utf8 closed_loop.py run ~/t2u/example
+_py/model --out ~/t2u/example_py/CLOSED_LOOP.md
+echo "U1 exit: $?"
+grep -E "closed_loop:|LOOP" ~/t2u/example_py/CLOSED_LOOP.md | tail -3
+33:        self.last_stocked = item
+py_effect_check: 73 break(s) of 6 effect(s) and 22 statement(s) in 1 co
+vered file(s)
+# Closed loop: a store's wallet in Python - the example every install r
+uns the whole loop on when there is no .NET SDK
+
+## 1. The model (usecase_model.py, 19 rules, with the generated branch
+space): HOLES
+
+```
+
+  3 HOLE(S)
+  U7 CELL: 3
+      S-BRANCH:shop.Store.stock#b0: unmapped: no requirement, and no re
+ason it is excluded
+      S-BRANCH:shop.Store.stock#b1: unmapped: no requirement, and no re
+ason it is excluded
+      S-BRANCH:shop.Store.stock#b2: unmapped: no requirement, and no re
+ason it is excluded
+```
+
+## 2. The code (cs_effect_check.py): 6 effects, 6 hold; behaviour: 6 ki
+lled outright, 0 with a survivor, 0 not killable
+
+Every mutant of every effect's statement and of every covered branch: 7
+3 made, 69 killed, 4 SURVIVED, 0 no verdict (a file no test covers, or
+a copy that did not compile); 13 tests ran.
+
+## 3. Branches: 22 in the covered code, 19 claimed by a requirement, 0
+excluded with a reason, 3 claimed by NONE; 21 PINNED (every mutant kill
+ed), 1 with a survivor
+
+- shop.Store.stock#b0: self.prices[item] = price  [its method's claim i
+s STALE: shop.Store.stock's decisions changed since claims.lock pinned
+it - read them, then --pin-claims]
+
+- shop.Store.stock#b1: self.stock_left[item] = quantity  [its method's
+claim is STALE: shop.Store.stock's decisions changed since claims.lock
+pinned it - read them, then --pin-claims]
+
+- shop.Store.stock#b2: self.last_stocked = item  [its method's claim is
+ STALE: shop.Store.stock's decisions changed since claims.lock pinned i
+t - read them, then --pin-claims]
+
+Survivors, one question per decision (1 decision(s), 1 mutant(s)):
+
+- shop.Store.stock line 33 `self.last_stocked = item` - the value made
+None; claimed by nobody
+
+Tests: 12 name what they check beside themselves (/// CHECKS:), 1 name
+nothing - %s
+
+## 4. The closed loop (usecase_kg.py, 18 criteria), on the graph: 156 n
+odes (0 of them documents, stats and goals), 600 edges, 322 literals ->
+ example_py/kg/example_py.sqlite (1678 triples)
+
+```
+CLOSED LOOP  /home/strix/t2u/example_py/model
+       criterion     ours owner listed  the mistake it stops
+  L1   IDENTITY         0     0      0  a rebuild points an edge at ano
+ther node, and a verdict follows the wrong thing
+  L2   SOURCED          0     0      0  a requirement nothing outside t
+he model states, or a cell dropped with no reason
+  L3   CORROBORATED     0     0      0  a requirement only one family s
+tates inherits that family's mistakes (listed)
+  L4   CARRIED          0     0      0  a requirement no pathway an epi
+c reaches realises: nobody builds it
+  L5   ENDED            0     0      0  a pathway with no end or no act
+or, a step carrying nothing: behaviour nobody specified
+  L6   ANSWERED         0     1      0  a question nobody answered, set
+tled by a guess
+  L7   REALIZED         0     0      0  code linked to the right requir
+ement that does the wrong thing
+  L8   FALSIFIABLE      0     0      0  a check that passes whatever th
+e code does
+  L9   JUSTIFIED        3     0      0  code no requirement asked for:
+behaviour that slipped in
+  L10  DEFINED          0     0      4  a requirement naming what the c
+ode does not have, or a word read two ways
+  L11  CAUSAL           0     0      0  a step relying on a condition n
+othing makes true
+  L12  CONSISTENT       0     0      0  two requirements demanding oppo
+site effects: meeting one breaks the other
+  L13  CHANGE-SAFE      0     0      0  a requirement, or the code it r
+eads, changed after it was verified
+  L14  KILLED           0     0      0  code that can be broken with no
+ test noticing: the requirement is checked by nothing that runs
+  L15  PINNED           1     0      0  a branch whose behaviour no tes
+t holds: break it any way and everything passes
+  L16  OWN-CHECK        0     0      0  a requirement whose named check
+ is blind to its code breaking: another test noticed, or none
+  L19  EQUIVALENT       0     0      3  a survivor waved off as 'the sa
+me program' with no proof, or a proof a test refutes
+  L20  DOCUMENTED       0     0      1  a document that says what is no
+t so, and a change nobody knows which documents to update for
+  L6 ANSWERED, OWNER: 1
+      req:W-4: the owner's question: nothing says what a refused purcha
+se does to the stock
+  L9 JUSTIFIED, OURS: 3
+      cell:S-BRANCH:shop.Store.stock#b0: map it to a requirement, or ex
+clude it with the reason
+      cell:S-BRANCH:shop.Store.stock#b1: map it to a requirement, or ex
+clude it with the reason
+      cell:S-BRANCH:shop.Store.stock#b2: map it to a requirement, or ex
+clude it with the reason
+  L10 DEFINED, listed: 4
+      req:W-1: names no code name and uses no term: which code does it
+mean?
+      req:W-2: names no code name and uses no term: which code does it
+mean?
+      req:W-3: names no code name and uses no term: which code does it
+mean?
+      req:W-4: names no code name and uses no term: which code does it
+mean?
+  L15 PINNED, OURS: 1
+      cell:S-BRANCH:shop.Store.stock#b2: 1 mutant(s) survived every tes
+t: the value made None -> self.last_stocked = None (claimed by no requi
+rement)
+  L19 EQUIVALENT, listed: 3
+      mut:shop.Store.buy@8a4000: comparison Gt to GtE (1): declared equ
+ivalent: a line with none left returns 'sold out' two statements earlie
+r, so `> 0` and `>= 0` differ only where the code never reaches
+      mut:shop.Wallet.__init__@4b480a: an argument made None (1): decla
+red equivalent: the error's words are for a programmer; no requirement
+names them
+      mut:shop.Wallet.pay@cc4408: an argument made None (1): declared e
+quivalent: the error's words are for a programmer; no requirement names
+ them
+  L20 DOCUMENTED, listed: 1
+      the documents: not measured: this model declares no document set
+(meta.docs)
+  LOOP BROKEN: 4 hole(s) of ours - each one a way a mistake gets past t
+he requirements
+```
+
+Modal status: 3 MUST (authored or derived), 1 MAY (inferred: each an ow
+ner's question) -> NOT closed until the owner settles: W-4
+
+closed_loop: BROKEN - a hole of ours or an ungrounded step
+closed_loop: pass 1 recorded in example_py/stats.jsonl
+closed_loop: the stats pick tests (score 0): write tests for what got p
+ast every test
+closed_loop: the stats pick speed (score 3): make a pass cheaper per br
+eak
+closed_loop: the stats pick questions (score 3): answer the who / what
+/ why ... fields the model leaves open (FacetGrid)
+closed_loop: documents to update: this model names no claim registry (m
+eta.docs.claims), so a moved number cannot be followed to its documents
+U1 exit: 1
+CLOSED LOOP  /home/strix/t2u/example_py/model
+  LOOP BROKEN: 4 hole(s) of ours - each one a way a mistake gets past t
+he requirements
+closed_loop: BROKEN - a hole of ours or an ungrounded step
+strix@strix-AXB35-02:~/thompson-tools$
